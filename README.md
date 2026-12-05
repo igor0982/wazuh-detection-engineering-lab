@@ -2,7 +2,7 @@
 
 A spare-time home lab built to practice detection engineering end to end — not just configuring a SIEM, but proving its default rules actually catch a realistic attack, finding out when they don't, and fixing the gap with a tested custom correlation rule.
 
-**Full incident report:** 
+**Full incident report:** docs/incident-report.pdf
 
 ## TL;DR
 
