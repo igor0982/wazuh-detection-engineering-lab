@@ -1,0 +1,42 @@
+<!--
+  Custom Wazuh correlation rules added to local_rules.xml on SIEM-01.
+  Wrap these inside the existing top-level <group name="local,syslog,sshd,"> ... </group>
+  block (or your own custom group) alongside Wazuh's default local rules.
+
+  Both rules were validated with `wazuh-logtest` before deployment and confirmed
+  firing correctly against live, re-run attack traffic.
+-->
+
+<!-- Escalates on 3+ Windows logon failures from the same source within 2 minutes -->
+<rule id="100100" level="10" frequency="3" timeframe="120">
+  <if_matched_sid>60122</if_matched_sid>
+  <same_field>win.eventdata.ipAddress</same_field>
+  <description>Multiple Windows logon failures within 2 minutes - possible brute force attack</description>
+  <mitre>
+    <id>T1110</id>
+  </mitre>
+  <group>authentication_failures,</group>
+</rule>
+
+<!--
+  Escalates when a brute-force burst (rule 100100) is immediately followed by a
+  successful logon from the same source. Chains off Wazuh's built-in rule 92652
+  (NTLM / pass-the-hash detector) rather than the raw successful-logon event
+  directly, because Wazuh only raises the single most specific matching rule
+  per log - a standalone rule checking the raw event field never gets a chance
+  to fire once 92652 has already claimed it.
+
+  Known limitation: only fires when the successful logon matches 92652's
+  NTLM-specific pattern. A successful logon via a different auth path (e.g.
+  Kerberos) would not trigger this escalation.
+-->
+<rule id="100101" level="12" timeframe="300">
+  <if_sid>92652</if_sid>
+  <if_matched_sid>100100</if_matched_sid>
+  <same_field>win.eventdata.ipAddress</same_field>
+  <description>Brute-force burst followed by a successful logon - possible compromised account</description>
+  <mitre>
+    <id>T1078</id>
+  </mitre>
+  <group>authentication_success,</group>
+</rule>
