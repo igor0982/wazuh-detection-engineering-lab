@@ -6,7 +6,7 @@ A spare-time home lab built to practice detection engineering end to end — not
 
 ## TL;DR
 
-Simulated an SMB password brute-force attack against a Windows host monitored by Wazuh. The SIEM's default ruleset logged every failed login individually but never escalated the burst into a high-severity alert — a realistic attack would have gone unnoticed by anyone triaging only high-severity alerts. Closed that gap with a custom correlation rule, then built a second rule escalating specifically when the brute-force burst is immediately followed by a successful logon (the moment an account is actually compromised). Getting both rules to actually fire live surfaced two non-obvious Wazuh behaviors that only surfaced through live testing — see [Debugging Notes](#debugging-notes-the-interesting-part) below.
+Simulated an SMB password brute-force attack against a Windows host monitored by Wazuh. The SIEM's default ruleset logged every failed login individually but never escalated the burst into a high-severity alert — a realistic attack would have gone unnoticed by anyone triaging only high-severity alerts. Closed that gap with a custom correlation rule, then built a second rule escalating specifically when the brute-force burst is immediately followed by a successful logon (the moment an account is actually compromised). Getting both rules to actually fire live surfaced two non-obvious Wazuh behaviors that only showed up through live testing — see [Debugging Notes](#debugging-notes-the-interesting-part) below.
 
 ## Lab Environment
 
