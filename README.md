@@ -69,6 +69,9 @@ Both rules were validated with `wazuh-logtest` before every deployment and confi
 ![Rule 100101 firing](images/rule-100101-firing.png)
 *Rule 100101 (level 12, T1078) firing on the same run, moments after 100100 — the successful logon that followed the burst.*
 
+![Rule 100100 firing consistently across re-tests](images/rule-100100-consistent-firing.png)
+*Rule 100100 firing across three separate attack re-runs, not a one-off result.*
+
 ## Debugging Notes (the interesting part)
 
 Two non-obvious issues came up getting the rules to fire live:
